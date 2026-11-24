@@ -1,4 +1,31 @@
-# Spring PetClinic Sample Application [![Build Status](https://github.com/spring-projects/spring-petclinic/actions/workflows/maven-build.yml/badge.svg)](https://github.com/spring-projects/spring-petclinic/actions/workflows/maven-build.yml)[![Build Status](https://github.com/spring-projects/spring-petclinic/actions/workflows/gradle-build.yml/badge.svg)](https://github.com/spring-projects/spring-petclinic/actions/workflows/gradle-build.yml)
+
+
+# Spring PetClinic: Software Maintenance Project
+
+Group project for SWE4351 / SSW4351 Software Maintenance & Evolution (Semester 1, 2026/2027).
+
+## About this repository
+- Based on **Spring PetClinic**, an open-source Spring Boot sample application.
+- Upstream source: https://github.com/spring-projects/spring-petclinic
+- Licence: Apache License 2.0 (see `LICENSE.txt`). Original work by the Spring Projects community.
+- Baseline: tag `v0-baseline` is the unmodified upstream code (commit `b6c2af8`).
+
+## Setup
+See [docs/setup.md](docs/setup.md) for Java version, build steps, baseline test results and issues encountered.
+
+Quick start (Java 17 required):
+    ./mvnw clean package
+    ./mvnw spring-boot:run
+Then open http://localhost:8080
+
+## Team workflow
+- `main` is protected. Changes go through a pull request with at least one review.
+- Branch naming: `feature/<name>-<task>`
+- Commit messages: short and clear, one change per commit.
+
+---
+
+# Original upstream README# Spring PetClinic Sample Application [![Build Status](https://github.com/spring-projects/spring-petclinic/actions/workflows/maven-build.yml/badge.svg)](https://github.com/spring-projects/spring-petclinic/actions/workflows/maven-build.yml)[![Build Status](https://github.com/spring-projects/spring-petclinic/actions/workflows/gradle-build.yml/badge.svg)](https://github.com/spring-projects/spring-petclinic/actions/workflows/gradle-build.yml)
 
 [![Open in Gitpod](https://gitpod.io/button/open-in-gitpod.svg)](https://gitpod.io/#https://github.com/spring-projects/spring-petclinic) [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?hide_repo_select=true&ref=main&repo=7517918)
 
