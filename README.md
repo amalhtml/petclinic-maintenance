@@ -10,6 +10,7 @@ Group project for SWE4351 / SSW4351 Software Maintenance & Evolution (Semester 1
 - Licence: Apache License 2.0 (see `LICENSE.txt`). Original work by the Spring Projects community.
 - Baseline: tag `v0-baseline` is the unmodified upstream code (commit `b6c2af8`).
 
+
 ## Setup
 See [docs/setup.md](docs/setup.md) for Java version, build steps, baseline test results and issues encountered.
 
@@ -22,6 +23,10 @@ Then open http://localhost:8080
 - `main` is protected. Changes go through a pull request with at least one review.
 - Branch naming: `feature/<name>-<task>`
 - Commit messages: short and clear, one change per commit.
+
+## Maintenance & Comprehension
+- Local environment verified with Java 17 and Gradle (`./gradlew build`).
+- Initial branch notes added by Nabilah for Task 2 collaboration and Task 3 program comprehension.
 
 ---
 
