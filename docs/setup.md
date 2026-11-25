@@ -6,7 +6,8 @@
 - Group repository: <paste your group repo URL after you create it>
 - Developer: Spring Projects community (original open-source project)
 - Licence: Apache License 2.0 (LICENSE.txt)
-- Number of classes: 24 Java source files in src/main/java, excluding package-info.java and excluding tests
+- Number of classes: 25 Java source files in src/main/java (excluding the 5 package-info.java files and excluding tests); 3 of them are interfaces (the repositories)
+  (JaCoCo reports 22 analysed bytecode classes because the 3 repository interfaces contain no executable code)
   (JaCoCo reports 22 analysed bytecode classes; it does not count interfaces without code, such as the repository interfaces)
 
 ## Environment
