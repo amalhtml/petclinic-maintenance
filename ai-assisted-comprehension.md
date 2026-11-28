@@ -15,7 +15,7 @@ System: Spring PetClinic (Java 17, Spring Boot 4.1.0), baseline tag `v0-baseline
 ---
 
 ## 1. Approach
-AI tool(s) used: <tool names>. Each AI statement was checked against the source code (file and method) and, where possible, against runtime behaviour (running the app, breakpoints). Unverified statements were removed. All prompts and answers are in section 9.
+AI tool(s) used: <GitHub CoPilot>. Each AI statement was checked against the source code (file and method) and, where possible, against runtime behaviour (running the app, breakpoints). Unverified statements were removed. All prompts and answers are in section 9.
 
 ## 2. Main functionalities (owner: Amal)
 | Functionality | URL (method) | Handler | Verified |
