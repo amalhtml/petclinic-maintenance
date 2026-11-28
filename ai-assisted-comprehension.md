@@ -8,14 +8,14 @@ System: Spring PetClinic (Java 17, Spring Boot 4.1.0), baseline tag `v0-baseline
 | 2, 3 | Main functionalities and major components | Amal |
 | 4 | Important classes and responsibilities | <name> |
 | 5 | Execution path (Find Owner) | <name> |
-| 6 | Relationships and dependencies | <name> |
+| 6 | Relationships and dependencies | Nureen |
 | 7 | Architecture overview | <name> |
 | 8, 9, 10 | Verification, AI error, AI usage record | everyone |
 
 ---
 
 ## 1. Approach
-AI tool(s) used: <GitHub CoPilot>. Each AI statement was checked against the source code (file and method) and, where possible, against runtime behaviour (running the app, breakpoints). Unverified statements were removed. All prompts and answers are in section 9.
+AI tool(s) used: GitHub CoPilot. Each AI statement was checked against the source code (file and method) and, where possible, against runtime behaviour (running the app, breakpoints). Unverified statements were removed. All prompts and answers are in section 9.
 
 ## 2. Main functionalities (owner: Amal)
 | Functionality | URL (method) | Handler | Verified |
@@ -82,7 +82,7 @@ Base package: `org.springframework.samples.petclinic`
 
 Runtime evidence: breakpoint in `processFindForm`, search "Davis". Screenshot: <attach>.
 
-## 6. Relationships and dependencies (owner: <name>)
+## 6. Relationships and dependencies (owner: Nureen)
 - Controller -> Repository -> Entity -> Database (no service layer).
 - Entity inheritance: `Owner` and `Vet` extend `Person`; `Person`, `Visit` extend `BaseEntity`; `Pet`, `PetType`, `Specialty` extend `NamedEntity`; `NamedEntity` extends `BaseEntity`.
 - Entity associations: `Owner` has many `Pet` (OneToMany); `Pet` has one `PetType` (ManyToOne) and many `Visit` (OneToMany); `Vet` has many `Specialty` (ManyToMany via `vet_specialties`).
