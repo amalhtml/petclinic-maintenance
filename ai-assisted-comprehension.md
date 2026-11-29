@@ -67,7 +67,7 @@ Base package: `org.springframework.samples.petclinic`
 | WebConfiguration | Session locale resolver and ?lang interceptor | [ ] |
 | CrashController | Throws an exception on purpose (/oups) | [ ] |
 
-## 5. Execution path: Find Owner (owner: <name>)
+## 5. Execution path: Find Owner (owner: Zeti )
 1. `GET /owners/find` calls `OwnerController.initFindForm()` and renders `owners/findOwners`.
 2. The form submits `GET /owners`, which calls `OwnerController.processFindForm(...)`.
 3. It reads `lastName` (null becomes empty string, whitespace stripped).
