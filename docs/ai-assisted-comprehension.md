@@ -6,10 +6,10 @@ System: Spring PetClinic (Java 17, Spring Boot 4.1.0), baseline tag `v0-baseline
 | Section | Task | Owner |
 |---|---|---|
 | 2, 3 | Main functionalities and major components | Amal |
-| 4 | Important classes and responsibilities | <Zeti> |
-| 5 | Execution path (Find Owner) | <Alia> |
+| 4 | Important classes and responsibilities | Zeti |
+| 5 | Execution path (Find Owner) | Alia |
 | 6 | Relationships and dependencies | Nureen |
-| 7 | Architecture overview | <Nabilah> |
+| 7 | Architecture overview | Nabilah |
 | 8, 9, 10 | Verification, AI error, AI usage record | everyone |
 
 ---
@@ -21,7 +21,7 @@ AI tool(s) used: GitHub CoPilot. Each AI statement was checked against the sourc
 | Functionality | URL (method) | Handler | Verified |
 |---|---|---|---|
 | Welcome page | GET `/` | `WelcomeController.welcome()` | [X] |
-| Find owners form | GET `/owners/find` | `OwnerController.initFindForm()` | [ X] |
+| Find owners form | GET `/owners/find` | `OwnerController.initFindForm()` | [X] |
 | Search owners by last-name prefix; blank search lists owners (5 per page) | GET `/owners?lastName={prefix}&page={n}` | `OwnerController.processFindForm()` | [X] |
 | Add owner | GET, POST `/owners/new` | `OwnerController.initCreationForm()`, `processCreationForm()` | [X] |
 | View owner, pets, and visit history | GET `/owners/{ownerId}` | `OwnerController.showOwner()` | [X] |
