@@ -15,7 +15,7 @@ System: Spring PetClinic (Java 17, Spring Boot 4.1.0), baseline tag `v0-baseline
 ---
 
 ## 1. Approach
-AI tool(s) used: <tool names>. Each AI statement was checked against the source code (file and method) and, where possible, against runtime behaviour (running the app, breakpoints). Unverified statements were removed. All prompts and answers are in section 9.
+AI tool(s) used: GitHub CoPilot. Each AI statement was checked against the source code (file and method) and, where possible, against runtime behaviour (running the app, breakpoints). Unverified statements were removed. All prompts and answers are in section 9.
 
 ## 2. Main functionalities (owner: Amal)
 | Functionality | URL (method) | Handler | Verified |
@@ -67,7 +67,7 @@ Base package: `org.springframework.samples.petclinic`
 | WebConfiguration | Session locale resolver and ?lang interceptor | [ ] |
 | CrashController | Throws an exception on purpose (/oups) | [ ] |
 
-## 5. Execution path: Find Owner (owner: <name>)
+## 5. Execution path: Find Owner (owner: Zeti )
 1. `GET /owners/find` calls `OwnerController.initFindForm()` and renders `owners/findOwners`.
 2. The form submits `GET /owners`, which calls `OwnerController.processFindForm(...)`.
 3. It reads `lastName` (null becomes empty string, whitespace stripped).
