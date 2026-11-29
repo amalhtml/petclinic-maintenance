@@ -3,7 +3,7 @@
 ## Selected system
 - Name: Spring PetClinic
 - Upstream repository: https://github.com/spring-projects/spring-petclinic
-- Group repository: <paste your group repo URL after you create it>
+- Group repository: https://github.com/amalhtml/petclinic-maintenance.git
 - Developer: Spring Projects community (original open-source project)
 - Licence: Apache License 2.0 (LICENSE.txt)
 - Number of classes: 25 Java source files in src/main/java (excluding the 5 package-info.java files and excluding tests); 3 of them are interfaces (the repositories)
