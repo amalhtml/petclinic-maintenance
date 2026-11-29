@@ -25,7 +25,7 @@
 2. Build and test: ./mvnw clean package
 3. Run: ./mvnw spring-boot:run (or run PetClinicApplication.java from VS Code)
 4. Open http://localhost:8080
-- If port 8080 is busy: ./mvnw spring-boot:run "-Dspring-boot.run.arguments=--server.port=8081"
+- If port 8086 is busy: ./mvnw spring-boot:run "-Dspring-boot.run.arguments=--server.port=8081"
 
 ## Baseline (before any changes)
 - Date: 24 Nov 2026
