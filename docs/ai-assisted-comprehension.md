@@ -132,7 +132,3 @@ Only fill this with something that actually happened.
 
 Candidates to test: the AI claims a service layer exists (there is none in `src/main`; a `service` package exists only in `src/test` as `ClinicServiceTests`); wrong package for Visit or PetType (both are in `owner`); wrong default database (it is H2 in-memory).
 
-## 11. Individual contributions
-| Member | Sections | PR |
-|---|---|---|
-| Amal | 2, 3, 8-10 | |
