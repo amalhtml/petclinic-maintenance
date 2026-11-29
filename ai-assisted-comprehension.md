@@ -6,10 +6,10 @@ System: Spring PetClinic (Java 17, Spring Boot 4.1.0), baseline tag `v0-baseline
 | Section | Task | Owner |
 |---|---|---|
 | 2, 3 | Main functionalities and major components | Amal |
-| 4 | Important classes and responsibilities | <Zeti> |
-| 5 | Execution path (Find Owner) | <Alia> |
+| 4 | Important classes and responsibilities | Zeti |
+| 5 | Execution path (Find Owner) | Alia|
 | 6 | Relationships and dependencies | Nureen |
-| 7 | Architecture overview | <Nabilah> |
+| 7 | Architecture overview | Nabilah |
 | 8, 9, 10 | Verification, AI error, AI usage record | everyone |
 
 ---
