@@ -20,15 +20,15 @@ AI tool(s) used: GitHub CoPilot. Each AI statement was checked against the sourc
 ## 2. Main functionalities (owner: Amal)
 | Functionality | URL (method) | Handler | Verified |
 |---|---|---|---|
-| Welcome page | GET `/` | `WelcomeController.welcome()` | [ ] |
+| Welcome page | GET `/` | `WelcomeController.welcome()` | [X] |
 | Find owners form | GET `/owners/find` | `OwnerController.initFindForm()` | [ X] |
-| Search owners by last-name prefix; blank search lists owners (5 per page) | GET `/owners?lastName={prefix}&page={n}` | `OwnerController.processFindForm()` | [ ] |
+| Search owners by last-name prefix; blank search lists owners (5 per page) | GET `/owners?lastName={prefix}&page={n}` | `OwnerController.processFindForm()` | [X] |
 | Add owner | GET, POST `/owners/new` | `OwnerController.initCreationForm()`, `processCreationForm()` | [X] |
 | View owner, pets, and visit history | GET `/owners/{ownerId}` | `OwnerController.showOwner()` | [X] |
 | Edit owner | GET, POST `/owners/{ownerId}/edit` | `OwnerController.initUpdateOwnerForm()`, `processUpdateOwnerForm()` | [X] |
 | Add pet to an owner | GET, POST `/owners/{ownerId}/pets/new` | `PetController.initCreationForm()`, `processCreationForm()` | [X] |
 | Edit an owner's pet | GET, POST `/owners/{ownerId}/pets/{petId}/edit` | `PetController.initUpdateForm()`, `processUpdateForm()` | [X] |
-| Record a visit for a pet | GET, POST `/owners/{ownerId}/pets/{petId}/visits/new` | `VisitController.initNewVisitForm()`, `processNewVisitForm()` | [ ] |
+| Record a visit for a pet | GET, POST `/owners/{ownerId}/pets/{petId}/visits/new` | `VisitController.initNewVisitForm()`, `processNewVisitForm()` | [X] |
 | List veterinarians (paged HTML) | GET `/vets.html?page={n}` | `VetController.showVetList()` | [X] |
 | Retrieve veterinarians as a response body | GET `/vets` | `VetController.showResourcesVetList()` | [X] |
 | Deliberate error-handling demonstration | GET `/oups` | `CrashController.triggerException()` | [X] |
