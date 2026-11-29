@@ -83,13 +83,21 @@ Base package: `org.springframework.samples.petclinic`
 Runtime evidence: breakpoint in `processFindForm`, search "Davis". Screenshot: <attach>.
 
 ## 6. Relationships and dependencies (owner: Nureen)
-- Controller -> Repository -> Entity -> Database (no service layer).
-- Entity inheritance: `Owner` and `Vet` extend `Person`; `Person`, `Visit` extend `BaseEntity`; `Pet`, `PetType`, `Specialty` extend `NamedEntity`; `NamedEntity` extends `BaseEntity`.
-- Entity associations: `Owner` has many `Pet` (OneToMany); `Pet` has one `PetType` (ManyToOne) and many `Visit` (OneToMany); `Vet` has many `Specialty` (ManyToMany via `vet_specialties`).
-- `PetController` depends on `OwnerRepository`, `PetTypeRepository`, `PetValidator`.
-- `VetRepository` results are cached ("vets") through `CacheConfiguration`.
-- External: Spring MVC, Spring Data JPA, Hibernate, Thymeleaf, H2, Actuator, JaCoCo.
-Verify each by opening the class (F12 on the type, Shift+F12 for references).
+- **Architecture:** Spring MVC Controllers -> Spring Data JPA Repositories -> JPA entities -> H2 database. No service layer; controllers save/load domain objects directly.
+
+- **Inheritance:** `Owner` and `Vet` extend `Person`; `Person` and `Visit` extend `BaseEntity`; `Pet`, `PetType`, and `Specialty` extend `NamedEntity`; `NamedEntity` extends `BaseEntity`. `BaseEntity` (`@MappedSuperclass`) provides `@Id @GeneratedValue(strategy = GenerationType.IDENTITY) Integer id` and `isNew()`. `Person` provides validated `firstName` and `lastName`; `NamedEntity` provides `@NotBlank String name`.
+
+- **Entity mappings:** `Owner` (`@Entity`, table `owners`) has `List<Pet> pets` with `@OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)`, `@JoinColumn(name = "owner_id")`, and `@OrderBy("name")`; it also stores address, city, and telephone. `Pet` (`@Entity`, table `pets`) has `birthDate` and `PetType type` with `@ManyToOne` and `@JoinColumn(name = "type_id")`, plus `Set<Visit> visits` with `@OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)`, `@JoinColumn(name = "pet_id")`, and `@OrderBy("date ASC")`. `Visit` (`@Entity`, table `visits`) stores `date` and `description`; its no-argument constructor initializes tomorrow's date.
+
+- **Purpose:** An `Owner` owns pets; a `Pet` has a category and visit history; a `PetType` identifies the pet category; `@JoinColumn` attributes `owner_id`, `type_id`, and `pet_id` store these links. `CascadeType.ALL` propagates persistence operations between related owner/pet/visit objects.
+
+- **Vet mapping:** `Vet` (`@Entity`, table `vets`) extends `Person` and has `Set<Specialty> specialties`; `@ManyToMany(fetch = FetchType.EAGER)` and `@JoinTable(name = "vet_specialties", joinColumns = @JoinColumn(name = "vet_id"), inverseJoinColumns = @JoinColumn(name = "specialty_id"))` implement the many-to-many relationship. `Specialty` (`@Entity`, table `specialties`) extends `NamedEntity`.
+
+- **Component interactions:** `OwnerController(OwnerRepository owners)` loads/saves owners. `PetController(OwnerRepository owners, PetTypeRepository types)` loads owners and pet types and uses `PetValidator` for name, type, and birth-date validation. `VisitController(OwnerRepository owners)` adds visits to a pet and saves the owner. `VetController(VetRepository vetRepository)` displays vet lists.
+
+- **Repositories and cache:** `OwnerRepository` extends `JpaRepository<Owner, Integer>` and provides owner lookup/search methods; `PetTypeRepository` extends `JpaRepository<PetType, Integer>` and uses `@Query` to find types ordered by name. `VetRepository` declares `findAll()` methods with `@Transactional(readOnly = true)` and `@Cacheable("vets")`; `CacheConfiguration` (`@EnableCaching`) creates that JCache cache.
+
+- **Framework technologies:** Spring MVC, Spring Data JPA, Hibernate, Thymeleaf, H2, Spring Boot Actuator, and JaCoCo.
 
 ## 7. Architecture overview (owner: <name>)
 ```mermaid
