@@ -6,10 +6,10 @@ System: Spring PetClinic (Java 17, Spring Boot 4.1.0), baseline tag `v0-baseline
 | Section | Task | Owner |
 |---|---|---|
 | 2, 3 | Main functionalities and major components | Amal |
-| 4 | Important classes and responsibilities | Zeti |
-| 5 | Execution path (Find Owner) | Alia |
+| 4 | Important classes and responsibilities | <name> |
+| 5 | Execution path (Find Owner) | <name> |
 | 6 | Relationships and dependencies | Nureen |
-| 7 | Architecture overview | Nabilah |
+| 7 | Architecture overview | <name> |
 | 8, 9, 10 | Verification, AI error, AI usage record | everyone |
 
 ---
@@ -67,7 +67,7 @@ Base package: `org.springframework.samples.petclinic`
 | WebConfiguration | Session locale resolver and ?lang interceptor | [ ] |
 | CrashController | Throws an exception on purpose (/oups) | [ ] |
 
-## 5. Execution path: Find Owner (owner: Zeti )
+## 5. Execution path: Find Owner (owner: Alia)
 1. `GET /owners/find` calls `OwnerController.initFindForm()` and renders `owners/findOwners`.
 2. The form submits `GET /owners`, which calls `OwnerController.processFindForm(...)`.
 3. It reads `lastName` (null becomes empty string, whitespace stripped).
