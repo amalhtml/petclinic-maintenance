@@ -50,7 +50,7 @@ Base package: `org.springframework.samples.petclinic`
 | `system` | `WelcomeController`, `CrashController`, `CacheConfiguration`, `WebConfiguration` | Home page, intentional error demonstration, cache setup, and locale configuration. | [X] |
 | `src/main/resources` | `templates/`, `db/`, `messages/`, `static/`, application properties | Thymeleaf views, database schema/seed scripts and profile settings, translations, and static assets. |[X] |
 
-## 4. Important classes and responsibilities (owner: <name>)
+## 4. Important classes and responsibilities (owner: Alia)
 | Class | Responsibility | Verified |
 |---|---|---|
 | PetClinicApplication | Spring Boot main class, starts the app | [ ] |
