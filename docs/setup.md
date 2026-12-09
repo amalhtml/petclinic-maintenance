@@ -1,6 +1,6 @@
 # Setup and System Overview
 
-## Selected system
+## Selected system and overview
 - Name: Spring PetClinic
 - Upstream repository: https://github.com/spring-projects/spring-petclinic
 - Group repository: https://github.com/amalhtml/petclinic-maintenance
