@@ -50,7 +50,7 @@ Base package: `org.springframework.samples.petclinic`
 | `system` | `WelcomeController`, `CrashController`, `CacheConfiguration`, `WebConfiguration` | Home page, intentional error demonstration, cache setup, and locale configuration. | [X] |
 | `src/main/resources` | `templates/`, `db/`, `messages/`, `static/`, application properties | Thymeleaf views, database schema/seed scripts and profile settings, translations, and static assets. |[X] |
 
-## 4. Important classes and responsibilities (owner: Zeti)
+## 4. Important classes and responsibilities (owner: Alia)
 | Class | Responsibility | Verified |
 |---|---|---|
 | PetClinicApplication | Spring Boot main class, starts the app | [ ] |
@@ -67,7 +67,7 @@ Base package: `org.springframework.samples.petclinic`
 | WebConfiguration | Session locale resolver and ?lang interceptor | [ ] |
 | CrashController | Throws an exception on purpose (/oups) | [ ] |
 
-## 5. Execution path: Find Owner (owner: Alia)
+## 5. Execution path: Find Owner (owner: Zeti )
 1. `GET /owners/find` calls `OwnerController.initFindForm()` and renders `owners/findOwners`.
 2. The form submits `GET /owners`, which calls `OwnerController.processFindForm(...)`.
 3. It reads `lastName` (null becomes empty string, whitespace stripped).

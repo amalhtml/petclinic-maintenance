@@ -11,7 +11,7 @@
   (JaCoCo reports 22 analysed bytecode classes; it does not count interfaces without code, such as the repository interfaces)
 
 ## Environment
-- Java: 17.0.12 (Oracle JDK 17 LTS); project requires Java 17 (java.version in pom.xml)
+- Java: 17.0.12 (Oracle JDK 17 LTS); project requires Java 17 (java.version in pom.xml) 
 - Build tool: Maven (Maven Wrapper, ./mvnw)
 - Framework: Spring Boot 4.1.0 (Spring Framework 7.0.8)
 - Web server: embedded Apache Tomcat 11.0.22, port 8080
