@@ -1,0 +1,70 @@
+@startuml
+title Sequence diagram 2: Add New Pet (POST /owners/{ownerId}/pets/new)
+hide footbox
+skinparam dpi 200
+skinparam maxMessageSize 150
+
+actor Browser
+participant "Spring MVC" as SpringMVC
+participant PetController
+participant PetTypeFormatter
+participant PetValidator
+participant Owner
+participant OwnerRepository
+participant PetTypeRepository
+database "H2 Database" as Database
+
+' PetController.java:106-107
+Browser -> SpringMVC : 1. POST /owners/{ownerId}/pets/new (name, birthDate, type)
+' PetController.java:61-63
+SpringMVC -> PetController : 2. populatePetTypes() (@ModelAttribute "types")
+' PetController.java:63
+PetController -> PetTypeRepository : 3. findPetTypes()
+PetTypeRepository -> Database : 4. SELECT pet types ORDER BY name
+' PetController.java:67-68
+SpringMVC -> PetController : 5. findOwner(ownerId) (@ModelAttribute "owner")
+' PetController.java:68
+PetController -> OwnerRepository : 6. findById(ownerId)
+OwnerRepository -> Database : 7. SELECT owner (+ eager pets)
+' PetController.java:75-79
+SpringMVC -> PetController : 8. findPet(ownerId, petId=null) (@ModelAttribute "pet")\nreturns new Pet()
+' PetController.java:88-90
+SpringMVC -> PetController : 9. initOwnerBinder(dataBinder) (@InitBinder "owner")\ncalls setDisallowedFields("id", "*.id")
+' PetController.java:93-96
+SpringMVC -> PetController : 10. initPetBinder(dataBinder) (@InitBinder "pet")\ncalls setValidator(new PetValidator()) and\nsetDisallowedFields("id", "*.id")
+' PetTypeFormatter.java:52-54
+SpringMVC -> PetTypeFormatter : 11. parse(type, locale)
+' PetTypeFormatter.java:53
+PetTypeFormatter -> PetTypeRepository : 12. findPetTypes(), match by name\n(no match -> ParseException)
+' PetController.java:107 ; PetValidator.java:39
+SpringMVC -> PetValidator : 13. validate(pet, errors) (@Valid)
+' PetController.java:107
+SpringMVC -> PetController : 14. processCreationForm(owner, pet, result, redirectAttributes)
+' PetController.java:110 ; Owner.java:147
+PetController -> Owner : 15. getPet(name, true) if name has text and pet is new
+' PetController.java:110-111
+PetController -> PetController : 16. existing pet with same name -> result.rejectValue("name", "duplicate")
+' PetController.java:114-116
+PetController -> PetController : 17. birthDate after LocalDate.now() ->\nresult.rejectValue("birthDate", "typeMismatch.birthDate")
+
+' PetController.java:119
+alt result.hasErrors()
+  ' PetController.java:120
+  PetController --> Browser : 18. form view pets/createOrUpdatePetForm with errors
+else no validation errors
+  ' PetController.java:124 ; Owner.java:100
+  PetController -> Owner : 19. addPet(pet)
+  ' PetController.java:125
+  PetController -> OwnerRepository : 20. saveAndFlush(owner)
+  OwnerRepository -> Database : 21. INSERT pet (cascade ALL from Owner.pets)
+  ' PetController.java:127-132, 201-203
+  alt DataIntegrityViolationException
+    PetController -> PetController : 22. isDuplicatePetNameViolation(ex)\nduplicate name -> rejectValue("name", "duplicate");\nany other violation is rethrown
+    PetController --> Browser : 23. form view with duplicate-name error
+  else insert succeeds
+    ' PetController.java:134-135
+    PetController -> PetController : 24. addFlashAttribute("message", "New Pet has been Added")
+    PetController --> Browser : 25. redirect:/owners/{ownerId} (302)
+  end
+end
+@enduml
