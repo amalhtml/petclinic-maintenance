@@ -56,7 +56,7 @@ else no validation errors
   PetController -> Owner : 19. addPet(pet)
   ' PetController.java:125
   PetController -> OwnerRepository : 20. saveAndFlush(owner)
-  OwnerRepository -> Database : 21. INSERT pet (cascade ALL from Owner.pets)
+  OwnerRepository -> Database : 21. INSERT pet (cascade ALL from Owner.pets),\nthen UPDATE pets SET owner_id 
   ' PetController.java:127-132, 201-203
   alt DataIntegrityViolationException
     PetController -> PetController : 22. isDuplicatePetNameViolation(ex)\nduplicate name -> rejectValue("name", "duplicate");\nany other violation is rethrown
