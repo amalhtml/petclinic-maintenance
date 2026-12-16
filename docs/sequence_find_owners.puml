@@ -1,0 +1,62 @@
+
+Sequence find owners clean
+ · PUML
+@startuml
+title Sequence diagram 1: Find Owners (GET /owners?lastName=Da&page=1)
+hide footbox
+skinparam dpi 200
+skinparam maxMessageSize 150
+ 
+actor Browser
+participant "Spring MVC" as SpringMVC
+participant OwnerController
+participant OwnerRepository
+database "H2 Database" as Database
+participant "Thymeleaf view" as Thymeleaf
+ 
+' OwnerController.java:94
+Browser -> SpringMVC : 1. GET /owners?lastName=Da&page=1
+' OwnerController.java:59-60
+SpringMVC -> OwnerController : 2. setAllowedFields(dataBinder) (@InitBinder)\ncalls setDisallowedFields("id", "*.id")
+' OwnerController.java:64-65
+SpringMVC -> OwnerController : 3. findOwner(ownerId=null) (@ModelAttribute) -> new Owner()
+note right of SpringMVC : request parameter lastName is bound into the Owner
+' OwnerController.java:94
+SpringMVC -> OwnerController : 4. processFindForm(page, owner, result, model, redirectAttributes)
+' OwnerController.java:97-103
+OwnerController -> OwnerController : 5. lastName = owner.getLastName()\nnull -> "", otherwise strip()
+' OwnerController.java:106, 140-145
+OwnerController -> OwnerController : 6. findPaginatedForOwnersLastName(page, lastName)\nPageRequest.of(max(page,1)-1, 5)
+' OwnerController.java:144 ; OwnerRepository.java:45
+OwnerController -> OwnerRepository : 7. findByLastNameStartingWith(lastName, pageable)
+' OwnerRepository.java:45 ; schema.sql:36
+OwnerRepository -> Database : 8. SELECT from owners WHERE last_name LIKE 'Da%' (limit 5, offset 0)
+Database --> OwnerRepository : 9. matching rows
+OwnerRepository --> OwnerController : 10. Page<Owner> ownersResults
+ 
+' OwnerController.java:107
+alt page < 1 or page > max(totalPages, 1)
+  ' OwnerController.java:108-112
+  OwnerController -> OwnerController : 11. redirectAttributes.addAttribute("page", 1)\n(and lastName if not empty)
+  OwnerController --> Browser : 12. redirect:/owners (302)
+' OwnerController.java:115
+else ownersResults.isEmpty()
+  ' OwnerController.java:117
+  OwnerController -> OwnerController : 13. result.rejectValue("lastName", "notFound", "not found")
+  ' OwnerController.java:118
+  OwnerController -> Thymeleaf : 14. render owners/findOwners
+  Thymeleaf --> Browser : 15. Find Owners form with error
+' OwnerController.java:121
+else getTotalElements() == 1
+  ' OwnerController.java:123-124
+  OwnerController -> OwnerController : 16. owner = ownersResults.iterator().next()
+  OwnerController --> Browser : 17. redirect:/owners/{ownerId} (302)
+' OwnerController.java:128
+else more than one owner
+  ' OwnerController.java:131-137
+  OwnerController -> OwnerController : 18. addPaginationModel(page, model, ownersResults)\nmodel: currentPage, totalPages, totalItems, listOwners
+  ' OwnerController.java:137
+  OwnerController -> Thymeleaf : 19. render owners/ownersList
+  Thymeleaf --> Browser : 20. owners list with pagination
+end
+@enduml
